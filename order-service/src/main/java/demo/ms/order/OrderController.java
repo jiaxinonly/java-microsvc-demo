@@ -28,6 +28,7 @@ public class OrderController {
         Map<String, Object> body = new LinkedHashMap<String, Object>();
         body.put("service", "order-service");
         body.put("orderId", id);
+        body.put("status", "CONFIRMED");
 
         try {
             @SuppressWarnings("unchecked")
