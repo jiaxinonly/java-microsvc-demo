@@ -1,0 +1,14 @@
+# Maven build output
+target/
+*.jar
+*.original
+!**/src/**/*.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
