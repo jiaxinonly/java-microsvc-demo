@@ -1,5 +1,7 @@
 package demo.ms.order;
 
+import demo.ms.payment.PaymentService;
+import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -13,6 +15,9 @@ import java.util.Map;
 public class OrderController {
 
     private final RestTemplate restTemplate;
+
+    @DubboReference(check = false, timeout = 3000)
+    private PaymentService paymentService;
 
     public OrderController(RestTemplate restTemplate) {
         this.restTemplate = restTemplate;
@@ -37,6 +42,13 @@ public class OrderController {
         } catch (Exception e) {
             body.put("inventoryError", e.getClass().getSimpleName() + ": " + e.getMessage());
             return ResponseEntity.status(502).body(body);
+        }
+
+        // 通过 Dubbo RPC 查询支付状态；失败不影响订单本身，只记录错误
+        try {
+            body.put("payment", paymentService.queryPaymentStatus(id));
+        } catch (Exception e) {
+            body.put("paymentError", e.getClass().getSimpleName() + ": " + e.getMessage());
         }
 
         return ResponseEntity.ok(body);

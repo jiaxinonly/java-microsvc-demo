@@ -12,6 +12,15 @@ spring:
         password: nacos
         enabled: true
 
+dubbo:
+  application:
+    name: order-service
+  registry:
+    address: nacos://${NACOS_ADDR:nacos:8848}
+  consumer:
+    check: false
+    timeout: 3000
+
 management:
   endpoints:
     web:
