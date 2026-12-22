@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: payment-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:nacos:8848}
+        username: nacos
+        password: nacos
+        enabled: false
+
+dubbo:
+  application:
+    name: payment-service
+  registry:
+    address: nacos://${NACOS_ADDR:nacos:8848}
+  protocol:
+    name: dubbo
+    port: 20880
+  scan:
+    base-packages: demo.ms.payment
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
